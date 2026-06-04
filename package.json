@@ -1,0 +1,19 @@
+{
+  "name": "reflex",
+  "version": "0.1.0",
+  "description": "A local-first self-evolving AI workspace powered by Cloudflare Workers AI.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mt211211/reflex.git"
+  },
+  "scripts": {
+    "test": "node --test",
+    "deploy": "wrangler deploy",
+    "db:remote": "wrangler d1 execute reflex --remote --file=./schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.97.0"
+  }
+}

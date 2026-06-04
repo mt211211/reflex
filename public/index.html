@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#111827">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Reflex">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icons/icon.svg">
+    <link rel="stylesheet" href="/styles.css">
+    <title>Reflex</title>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="/icons/icon.svg" alt="" width="38" height="38">
+        <div>
+          <p class="eyebrow">Self-evolving</p>
+          <h1>Reflex</h1>
+        </div>
+      </div>
+      <div class="side-actions">
+        <button id="newProject">New project</button>
+        <button id="deleteProject" class="subtle-button">Delete current</button>
+      </div>
+      <nav id="projectList" aria-label="Projects"></nav>
+      <div class="privacy-note">
+        Local-first workspace. Your project stays in this browser; selected context is sent to AI only when you ask Reflex or scan for improvements.
+      </div>
+    </aside>
+
+    <main class="app">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">AI workspace</p>
+          <h2 id="projectTitle">Loading...</h2>
+          <p id="projectDescription"></p>
+        </div>
+        <div class="hero-actions">
+          <button id="healthCheck">Check AI</button>
+          <button id="exportData">Export</button>
+          <label class="import-label">Import<input id="importData" type="file" accept="application/json"></label>
+        </div>
+      </header>
+      <p id="statusLine" class="status-line" role="status" aria-live="polite"></p>
+
+      <section class="tabs" aria-label="Workspace sections">
+        <button class="tab active" data-tab="dashboard">Dashboard</button>
+        <button class="tab" data-tab="chat">Chat</button>
+        <button class="tab" data-tab="notes">Notes</button>
+        <button class="tab" data-tab="tasks">Tasks</button>
+        <button class="tab" data-tab="workflows">Workflows</button>
+        <button class="tab" data-tab="improvements">Improve</button>
+        <button class="tab" data-tab="evolution">Evolution</button>
+      </section>
+
+      <section class="panel active" id="dashboard">
+        <div class="grid">
+          <article class="card">
+            <p class="eyebrow">Project brief</p>
+            <textarea id="descriptionInput" placeholder="What is this project trying to achieve?"></textarea>
+            <button id="saveDescription">Save brief</button>
+          </article>
+          <article class="card stats">
+            <p class="eyebrow">Workspace pulse</p>
+            <div><strong id="noteCount">0</strong><span>Notes</span></div>
+            <div><strong id="taskCount">0</strong><span>Tasks</span></div>
+            <div><strong id="frictionCount">0</strong><span>Friction logs</span></div>
+            <div><strong id="improvementCount">0</strong><span>Approved improvements</span></div>
+          </article>
+        </div>
+        <article class="card">
+          <p class="eyebrow">How Reflex evolves</p>
+          <p class="muted">
+            Use the workspace, ask questions, mark weak answers, then scan for improvements. Reflex proposes rules, workflows, notes, and tasks; nothing changes until you approve it.
+          </p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Rules Reflex has learned</p>
+          <div id="rulesList" class="pill-list"></div>
+        </article>
+      </section>
+
+      <section class="panel" id="chat">
+        <article class="card chat-card">
+          <div id="chatMessages" class="chat-messages"></div>
+          <div class="quick-prompts" aria-label="Quick prompts">
+            <button data-prompt="What should I focus on next?">Next focus</button>
+            <button data-prompt="Summarize this workspace in five bullets.">Summarize</button>
+            <button data-prompt="What risks or blind spots do you see?">Find risks</button>
+          </div>
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" maxlength="1000" placeholder="Ask Reflex about this project...">
+            <button>Ask</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="panel" id="notes">
+        <article class="card">
+          <p class="eyebrow">Add note</p>
+          <input id="noteTitle" placeholder="Note title">
+          <textarea id="noteBody" placeholder="Drop messy thoughts, meeting notes, research, or plans here."></textarea>
+          <button id="addNote">Add note</button>
+        </article>
+        <div id="notesList" class="list"></div>
+      </section>
+
+      <section class="panel" id="tasks">
+        <article class="card">
+          <p class="eyebrow">Add task or decision</p>
+          <div class="inline">
+            <input id="taskTitle" placeholder="Next task">
+            <button id="addTask">Add task</button>
+          </div>
+          <div class="inline">
+            <input id="decisionText" placeholder="Decision to remember">
+            <button id="addDecision">Add decision</button>
+          </div>
+        </article>
+        <div id="taskList" class="list"></div>
+        <article class="card">
+          <p class="eyebrow">Decisions</p>
+          <div id="decisionList" class="list"></div>
+        </article>
+      </section>
+
+      <section class="panel" id="workflows">
+        <article class="card">
+          <p class="eyebrow">Approved workflows</p>
+          <p class="muted">Workflows are created when you approve a Reflex improvement. They become reusable operating instructions for the project.</p>
+        </article>
+        <div id="workflowList" class="list"></div>
+      </section>
+
+      <section class="panel" id="improvements">
+        <article class="card">
+          <p class="eyebrow">Improvement inbox</p>
+          <h3>Let Reflex inspect this workspace</h3>
+          <p class="muted">Reflex looks at local notes, tasks, decisions, feedback, and prior rules, then suggests changes you can approve or reject.</p>
+          <button id="scanImprovements">Scan for improvements</button>
+        </article>
+        <div id="suggestionList" class="list"></div>
+      </section>
+
+      <section class="panel" id="evolution">
+        <article class="card">
+          <p class="eyebrow">Evolution log</p>
+          <p class="muted">Approved changes and recent activity live here, so the workspace can explain how it changed over time.</p>
+        </article>
+        <div class="grid">
+          <article class="card">
+            <p class="eyebrow">Approved improvements</p>
+            <div id="evolutionLog" class="list"></div>
+          </article>
+          <article class="card">
+            <p class="eyebrow">Recent activity</p>
+            <div id="activityLog" class="list"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
